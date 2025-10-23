@@ -1241,7 +1241,7 @@ header {
     align-items: center;
     justify-content: center;
 
-    background: url("../images/numerique.jpg") center/cover no-repeat;
+    background: url("../images/full.webp") center/cover no-repeat;
 }
 
 
@@ -1627,12 +1627,27 @@ header::after {
 }
 
 
-
-/* Style pour le statut du formulaire */
-#formStatus {
-    padding: 12px 15px;
-    border-radius: 8px;
-    margin-top: 15px;
-    font-weight: 500;
+/* Centrage de la section contact */
+.contact-container.centered {
+    display: flex;
+    justify-content: center;
     text-align: center;
 }
+
+.contact-info.centered {
+    max-width: 600px;
+    text-align: center;
+}
+
+.contact-item.centered {
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.contact-cta {
+    margin-top: 40px;
+}
+
+
+
+
