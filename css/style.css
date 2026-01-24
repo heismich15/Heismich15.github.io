@@ -90,8 +90,21 @@ h1 {
 .tagline {
     font-size: 1.5rem;
     margin-bottom: 30px;
-    opacity: 0.9;
+    opacity: 1;
+    color: white;
 }
+
+
+.tagline {
+  color: white;        /* texte blanc */
+  font-size: 1.125rem;   /* 18px environ — ajuste si besoin */
+  line-height: 1.4;
+  margin: 0;
+  padding: 0;
+}
+
+
+
 
 .btn {
     display: inline-block;
@@ -146,7 +159,9 @@ nav {
 .logo {
     font-size: 1.8rem;
     font-weight: 700;
-    color: var(--primary);
+    background: linear-gradient(45deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     text-decoration: none;
 }
 
@@ -347,15 +362,18 @@ section {
 
 /* ===== COMPÉTENCES AVEC EFFET CYBER ===== */
 .skills-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(25px, 5vw, 40px);
+    justify-content: center;
+    align-items: flex-start;
 }
 
 .cyber-card-container {
     position: relative;
-    width: 100%;
-    height: 300px;
+    width: 320px;
+    max-width: 100%;
+    height: clamp(260px, 25vw, 300px);
     transition: transform 200ms;
 }
 
@@ -382,7 +400,7 @@ section {
     position: relative;
     width: 100%;
     height: 100%;
-    padding: 25px;
+    padding: clamp(15px, 4vw, 25px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -391,7 +409,7 @@ section {
 }
 
 .cyber-skill-icon {
-    font-size: 3rem;
+    font-size: clamp(2rem, 5vw, 3rem);
     margin-bottom: 15px;
     color: var(--primary);
     text-shadow: 0 0 15px rgba(67, 97, 238, 0.5);
@@ -399,7 +417,7 @@ section {
 }
 
 .cyber-title {
-    font-size: 1.4rem;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
     font-weight: 700;
     margin-bottom: 10px;
     background: linear-gradient(45deg, var(--primary), var(--accent));
@@ -409,7 +427,7 @@ section {
 }
 
 .cyber-subtitle {
-    font-size: 0.9rem;
+    font-size: clamp(0.8rem, 2.5vw, 0.9rem);
     color: rgba(255, 255, 255, 0.7);
     line-height: 1.5;
     margin-bottom: 15px;
@@ -609,7 +627,7 @@ section {
         opacity: 1;
     }
     100% {
-        transform: translate(calc(var(--x, 0) * 20px), calc(var(--y, 0) * 20px));
+        transform: translate(calc(var(--x, 0) * 20px), calc(var(--y, 0) * 20px)); 
         opacity: 0;
     }
 }
@@ -659,51 +677,39 @@ section {
 .tr-5:hover ~ .cyber-card { transform: rotateX(0deg) rotateY(10deg); }
 
 /* Responsive */
+@media (max-width: 1024px) {
+    .skills-container {
+        justify-content: center;
+    }
+    
+    .cyber-card-container {
+        width: 300px;
+    }
+}
+
 @media (max-width: 768px) {
     .skills-container {
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-        gap: 30px;
+        justify-content: center;
     }
     
     .cyber-card-container {
-        height: 280px;
+        width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .skills-container {
+        flex-direction: column;
+        align-items: center;
     }
     
-    .cyber-title {
-        font-size: 1.2rem;
-    }
-    
-    .cyber-subtitle {
-        font-size: 0.8rem;
-    }
-}
-
-
-/* Alternative avec Flexbox */
-.skills-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 40px;
-}
-
-.cyber-card-container {
-    flex: 0 0 calc(25% - 40px); /* 4 cartes par ligne */
-    max-width: 280px;
-}
-
-/* Pour les écrans moyens */
-@media (max-width: 1199px) {
     .cyber-card-container {
-        flex: 0 0 calc(50% - 40px); /* 2 cartes par ligne */
+        width: 100%;
     }
 }
 
-/* Pour centrer la dernière carte si nombre impair */
-.skills-container::after {
-    content: "";
-    flex: auto;
-}
+
+
 
 
 
@@ -1269,7 +1275,7 @@ header h1 {
 }
 
 header .tagline {
-    color: #20252a; /* Blanc cassé */
+    color: white; /* Blanc pour visibilité */
 }
 
 header .btn {
@@ -1331,11 +1337,11 @@ header::after {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  border: 1px solid rgb(40, 144, 241);
+  border: 1px solid var(--primary);
   border-radius: 25px;
   outline: none;
   overflow: hidden;
-  color: rgb(40, 144, 241);
+  color: var(--primary);
   transition: color 0.3s 0.1s ease-out;
   text-align: center;
   margin: 10px;
