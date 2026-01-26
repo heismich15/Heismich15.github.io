@@ -3,7 +3,7 @@
     --primary: #4361ee;
     --secondary: #3a0ca3;
     --accent: #f72585;
-    --light: #f8f9fa;
+    --light: #ffffff;
     --dark: #212529;
     --gray: #6c757d;
     --transition: all 0.3s ease;
@@ -44,7 +44,6 @@ body {
 
 /* ===== HEADER ===== */
 header {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
     color: white;
     padding: 50px 0;
     text-align: center;
@@ -92,6 +91,8 @@ h1 {
     margin-bottom: 30px;
     opacity: 1;
     color: white;
+    position: relative;
+    z-index: 10;
 }
 
 
@@ -101,6 +102,8 @@ h1 {
   line-height: 1.4;
   margin: 0;
   padding: 0;
+  position: relative;
+  z-index: 10;
 }
 
 
@@ -161,6 +164,7 @@ nav {
     font-weight: 700;
     background: linear-gradient(45deg, var(--primary), var(--accent));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     text-decoration: none;
 }
@@ -422,6 +426,7 @@ section {
     margin-bottom: 10px;
     background: linear-gradient(45deg, var(--primary), var(--accent));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     text-shadow: 0 0 10px rgba(67, 97, 238, 0.3);
 }
@@ -991,9 +996,8 @@ nav {
 
 /* ===== CONTACT ===== */
 .contact-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
+    display: flex;
+    justify-content: center;
 }
 
 .contact-info {
@@ -1225,435 +1229,885 @@ footer {
     opacity: 1;
     transform: translateY(0);
 }
-/* ===== HEADER AVEC IMAGE DE FOND - METHODE ALTERNATIVE ===== */
+/* /* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+    --primary: #4361ee;
+    --secondary: #3a0ca3;
+    --dark-bg: #ffffff;
+    --text-color: #212529;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* =========================================
+   2. HEADER & BACKGROUND (Le Parallax)
+   ========================================= */
 header {
     position: relative;
-    color: white;
-    text-align: center;
-    overflow: hidden;
-    height: 100vh;
+    height: 100vh; /* Prend toute la hauteur de l'écran */
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-}
-
-header {
-    position: relative;
-    color: white;
     text-align: center;
     overflow: hidden;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: url("../images/full.webp") center/cover no-repeat;
 }
 
-
-
-/* Overlay pour améliorer la lisibilité du texte */
-header::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;/* lm DJATO*/ 
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, 
-        rgba(67, 97, 238, 0.7), 
-        rgba(58, 12, 163, 0.7));
-    z-index: -1;
-}
-
-
-
-
-/* Personnalisation des textes dans le header */
-header h1 {
-    color: #1b1a18; /* Jaune doré par ex. */
-}
-
-header .tagline {
-    color: white; /* Blanc pour visibilité */
-}
-
-header .btn {
-    color: white;
- ; /* tu peux mettre la couleur que tu veux */
-}
-
-header .btn-outline {
-   color: white;
-     /* tu peux mettre la couleur que tu veux */
-}
-
-/* ===== HEADER AVEC IMAGE DE FOND - METHODE ALTERNATIVE ===== */
-header {
-    position: relative;
-    color: white;
-    text-align: center;
-    overflow: hidden;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.header-img {
+/* Le conteneur de l'image de fond */
+.header-background {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    z-index: -1; /* corrigé */
+    z-index: -2; /* Tout au fond */
 }
 
-/* Overlay pour améliorer la lisibilité du texte */
-header::after {
-    content: '';
+/* L'image elle-même (ciblée par le JS pour le parallax) */
+.header-img {
+    width: 100%;
+    height: 115%; /* Plus grand que 100% pour permettre le mouvement */
+    object-fit: cover;
+    object-position: center;
+    will-change: transform; /* Optimisation pour l'animation */
+}
+
+/* Le filtre sombre par-dessus l'image */
+.overlay {
     position: absolute;
     top: 0;
-    left: 0;/* lm DJATO*/ 
+    left: 0;
     width: 100%;
     height: 100%;
     background: linear-gradient(135deg, 
-        rgba(67, 97, 238, 0.7), 
-        rgba(58, 12, 163, 0.7));
+        rgba(15, 23, 42, 0.85), 
+        rgba(67, 97, 238, 0.4));
     z-index: -1;
 }
 
-/* ===== BOUTONS STYLE UIVERSE ===== */
-.btn,
-.btn-outline {
-  background: transparent;
-  position: relative;
-  padding: 5px 15px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  border: 1px solid var(--primary);
-  border-radius: 25px;
-  outline: none;
-  overflow: hidden;
-  color: var(--primary);
-  transition: color 0.3s 0.1s ease-out;
-  text-align: center;
-  margin: 10px;
+/* =========================================
+   3. TYPOGRAPHIE HEADER & EFFETS
+   ========================================= */
+.header-content {
+    z-index: 1; /* Au-dessus de l'image */
+    padding: 20px;
 }
 
-.btn span,
-.btn-outline span {
-  margin: 10px;
+.title-wrapper {
+    perspective: 1000px;
+    margin-bottom: 20px;
 }
 
-.btn::before,
-.btn-outline::before {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin: auto;
-  content: '';
-  border-radius: 50%;
-  display: block;
-  width: 20em;
-  height: 20em;
-  left: -5em;
-  text-align: center;
-  transition: box-shadow 0.5s ease-out;
-  z-index: -1;
-}
-
-.btn:hover,
-.btn-outline:hover {
-  color: #fff;
-  border: 1px solid rgb(40, 144, 241);
-}
-
-.btn:hover::before,
-.btn-outline:hover::before {
-  box-shadow: inset 0 0 0 10em rgb(40, 144, 241);
-}
-
-
-/* ===== EFFET FAISCEAU LUMINEUX POUR LE TITRE ===== */
+/* Titre principal avec effet Glow */
 .glow-h1 {
-  position: relative;
-  display: inline-block;
-  font-size: 3.5rem;
-  font-weight: 900;
-  letter-spacing: 3px;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-  text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
-
-  /* Gradient animé - faisceau lumineux blanc-bleu */
-  background: linear-gradient(
-    90deg,
-    #ffffff 0%, 
-    #a0e7ff 15%, 
-    #7bd4ff 30%, 
-    #ffffff 50%, 
-    #7bd4ff 70%, 
-    #a0e7ff 85%, 
-    #ffffff 100%
-  );
-  background-size: 250% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-
-  animation: gradientShift 3s linear infinite, 
-             scaleText 5s ease-in-out infinite alternate, 
-             waveText 7s ease-in-out infinite,
-             glowPulse 2s ease-in-out infinite alternate;
-  filter: brightness(1.2);
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--white);
+    position: relative;
+    display: inline-block;
+    text-shadow: 0 0 20px rgba(67, 97, 238, 0.6);
 }
 
-/* Rayons de lumière derrière le texte */
+/* Texte Fantôme (Ghost Text) derrière le titre */
 .glow-h1::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 130%;
-  height: 150%;
-  border-radius: 10px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 255, 255, 0.8) 0%,
-    rgba(160, 231, 255, 0.5) 30%,
-    rgba(123, 212, 255, 0.3) 60%,
-    transparent 80%
-  );
-  opacity: 0.9;
-  animation: haloPulse 1.5s ease-in-out infinite alternate;
-  z-index: -1;
-  filter: blur(10px);
+    content: attr(data-text); /* Récupère le texte du HTML */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    font-size: 1.5em; /* Plus grand */
+    font-weight: 900;
+    white-space: nowrap;
+    opacity: 0.1;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.5);
+    filter: blur(2px);
 }
 
-/* Effet de surbrillance supplémentaire */
-.glow-h1::after {
-  content: "Développeur Créatif";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;/* lm DJATO*/ 
-  background: linear-gradient(
-    90deg,
-    transparent 0%, 
-    rgba(255, 255, 255, 0.2) 50%, 
-    transparent 100%
-  );
-  background-size: 200% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: lightSweep 4s linear infinite;
-  z-index: 2;
+.tagline {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    color: #cbd5e1;
 }
 
-/* Conteneur pour les étincelles */
-.glow-h1 .sparkle {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: visible;
-  z-index: 3;
+.highlight-text {
+    color: var(--primary);
+    font-weight: bold;
+    border-right: 3px solid var(--primary); /* Curseur machine à écrire */
+    padding-right: 5px;
+    animation: blink 0.7s infinite;
 }
 
-/* Étoiles/étincelles lumineuses */
-.glow-h1 .sparkle span {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 10px #ffffff, 0 0 20px #7bd4ff, 0 0 30px #a0e7ff;
-  animation: sparkleFlash 1.5s linear infinite;
-  opacity: 0;
+@keyframes blink {
+    50% { border-color: transparent; }
 }
 
-/* Positionnement aléatoire des étincelles */
-.glow-h1 .sparkle span:nth-child(1) {
-  top: 20%;
-  left: 10%;
-  animation-delay: 0.1s;
+/* =========================================
+   4. BOUTONS (Style Uiverse)
+   ========================================= */
+.cta-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
-.glow-h1 .sparkle span:nth-child(2) {
-  top: 60%;
-  left: 80%;
-  animation-delay: 0.7s;
+.btn, .btn-outline {
+    position: relative;
+    padding: 12px 30px;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 1;
 }
 
-.glow-h1 .sparkle span:nth-child(3) {
-  top: 30%;
-  left: 50%;
-  animation-delay: 1.3s;
+/* Bouton Plein */
+.btn {
+    background: var(--primary);
+    color: white;
+    border: 2px solid var(--primary);
 }
 
-.glow-h1 .sparkle span:nth-child(4) {
-  top: 80%;
-  left: 30%;
-  animation-delay: 0.4s;
+.btn:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(67, 97, 238, 0.4);
 }
 
-.glow-h1 .sparkle span:nth-child(5) {
-  top: 40%;
-  left: 90%;
-  animation-delay: 1.8s;
+/* Bouton Contour */
+.btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--primary);
 }
 
-.glow-h1 .sparkle span:nth-child(6) {
-  top: 70%;
-  left: 20%;
-  animation-delay: 0.9s;
+/* Animation de remplissage au survol pour le bouton outline */
+.btn-outline::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    z-index: -1;
 }
 
-.glow-h1 .sparkle span:nth-child(7) {
-  top: 10%;
-  left: 70%;
-  animation-delay: 1.5s;
+.btn-outline:hover::before {
+    transform: scaleX(1);
 }
 
-.glow-h1 .sparkle span:nth-child(8) {
-  top: 50%;
-  left: 40%;
-  animation-delay: 0.3s;
+.btn-outline:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
 }
 
-/* Animations */
-@keyframes gradientShift {
-  0% { background-position: 0% center; }
-  100% { background-position: 200% center; }
-}
-
-@keyframes haloPulse {
-  0% { 
-    transform: translate(-50%, -50%) scale(0.95); 
-    opacity: 0.7;
-    filter: blur(8px);
-  }
-  100% { 
-    transform: translate(-50%, -50%) scale(1.1); 
-    opacity: 1;
-    filter: blur(12px);
-  }
-}
-
-@keyframes sparkleFlash {
-  0%, 100% {
-    opacity: 0;
-    transform: scale(0.2) translate(0, 0);
-  }
-  10%, 90% {
-    opacity: 1;
-    transform: scale(1.2) translate(calc(-5px + 10px * var(--x)), calc(-5px + 10px * var(--y)));
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1) translate(calc(-10px + 20px * var(--x)), calc(-10px + 20px * var(--y)));
-  }
-}
-
-@keyframes scaleText {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.04); }
-  100% { transform: scale(1); }
-}
-
-@keyframes waveText {
-  0%, 100% { 
-    transform: translateY(0) rotate(0.5deg); 
-  }
-  25% { 
-    transform: translateY(-4px) rotate(-0.7deg); 
-  }
-  50% { 
-    transform: translateY(0) rotate(0.7deg); 
-  }
-  75% { 
-    transform: translateY(4px) rotate(-0.5deg); 
-  }
-}
-
-@keyframes lightSweep {
-  0% { background-position: -100% center; }
-  100% { background-position: 200% center; }
-}
-
-@keyframes glowPulse {
-  0% { filter: brightness(1.1) contrast(1.1); }/* lm DJATO*/ 
-  100% { filter: brightness(1.3) contrast(1.2); }
-}
-
-/* Effet de réflexion lumineuse sur le texte */
-.glow-h1:hover {
-  animation: gradientShift 1.5s linear infinite, 
-             scaleText 3s ease-in-out infinite alternate, 
-             waveText 5s ease-in-out infinite,
-             glowPulse 1s ease-in-out infinite alternate;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
-               0 0 40px rgba(123, 212, 255, 0.6),
-               0 0 60px rgba(160, 231, 255, 0.4);
-}
-
-/* ===== MEDIA QUERIES POUR L'EFFET LUMINEUX ===== */
+/* =========================================
+   5. RESPONSIVE (Mobile)
+   ========================================= */
 @media (max-width: 768px) {
-  .glow-h1 {
-    font-size: 2.2rem;
-    letter-spacing: 2px;
-  }
-  
-  .glow-h1::before {
-    width: 115%;
-    height: 125%;
-    filter: blur(6px);
-  }
-  
-  .glow-h1 .sparkle span {
+    .glow-h1 { font-size: 2.5rem; }
+    .tagline { font-size: 1.1rem; }
+    .header-img { height: 100vh; } /* Reset hauteur mobile */
+}
+
+
+.glow-h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    position: relative;
+    text-shadow: 0 0 20px rgba(67, 97, 238, 0.5);
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+/* Le mot "Web & Logiciel" en couleur */
+.highlight-text {
+    background: linear-gradient(90deg, #e1a628, #325e72);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    position: relative;
+    display: inline-block;
+}
+
+/* Effet Fantôme (Ghost Text) derrière */
+.glow-h1::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5em; /* Très grand */
+    font-weight: 900;
+    opacity: 0.1;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.3);
+    z-index: -1;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: ghostBreath 4s ease-in-out infinite alternate;
+}
+
+/* Animations d'entrée */
+.reveal-text {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.tagline.reveal-text { animation-delay: 0.3s; font-size: 1.2rem; color: #cbd5e1; margin-bottom: 30px; }
+.hero-buttons.reveal-text { animation-delay: 0.6s; }
+
+/* Flèches de scroll animées en bas */
+.scroll-down {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.scroll-down span {
+    width: 20px;
+    height: 20px;
+    border-bottom: 2px solid rgba(255,255,255,0.5);
+    border-right: 2px solid rgba(255,255,255,0.5);
+    transform: rotate(45deg);
+    margin: -5px;
+    animation: scrollAnim 2s infinite;
+}
+
+.scroll-down span:nth-child(2) { animation-delay: -0.2s; }
+.scroll-down span:nth-child(3) { animation-delay: -0.4s; }
+
+/* Keyframes */
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ghostBreath {
+    0% { transform: translate(-50%, -50%) scale(0.95); letter-spacing: 0px; opacity: 0.05; }
+    100% { transform: translate(-50%, -50%) scale(1.05); letter-spacing: 10px; opacity: 0.15; }
+}
+
+@keyframes scrollAnim {
+    0% { opacity: 0; transform: rotate(45deg) translate(-20px, -20px); }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(45deg) translate(20px, 20px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .glow-h1 { font-size: 2.5rem; }
+    .glow-h1::before { display: none; } /* On cache le fantôme sur mobile pour la lisibilité */
+}
+
+
+
+/* ============================================
+   SECTION CONTACT - FOND ÉTOILÉ AMÉLIORÉ
+   ============================================ */
+
+#contact {
+    position: relative;
+    padding: 100px 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    color: #fff;
+}
+
+/* Fond étoilé fixe pour toute la section */
+#contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: 
+        radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+        radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+        radial-gradient(2px 2px at 50px 160px, #ddd, transparent),
+        radial-gradient(2px 2px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 130px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 120px, #ddd, transparent);
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    opacity: 0.3;
+    animation: twinkle 5s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+/* Étoiles animées */
+#stars, #stars2, #stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#stars {
+    background: transparent;
+    box-shadow: none;
+    animation: animStar 50s linear infinite;
+}
+
+#stars:after {
+    content: " ";
+    position: absolute;
+    top: 2000px;
+    width: 1px;
+    height: 1px;
+    background: transparent;
+    box-shadow: none;
+}
+
+#stars2 {
+    width: 2px;
+    height: 2px;
+    background: transparent;
+    box-shadow: none;
+    animation: animStar 100s linear infinite;
+}
+
+#stars2:after {
+    content: " ";
+    position: absolute;
+    top: 2000px;
+    width: 2px;
+    height: 2px;
+    background: transparent;
+    box-shadow: none;
+}
+
+#stars3 {
     width: 3px;
     height: 3px;
-  }
+    background: transparent;
+    box-shadow: none;
+    animation: animStar 150s linear infinite;
+}
+
+#stars3:after {
+    content: " ";
+    position: absolute;
+    top: 2000px;
+    width: 3px;
+    height: 3px;
+    background: transparent;
+    box-shadow: none;
+}
+
+@keyframes animStar {
+    from {
+        transform: translateY(0px);
+    }
+    to {
+        transform: translateY(-2000px);
+    }
+}
+
+/* Conteneur principal */
+#contact .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Titre de section */
+#contact .section-title h2 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5rem;
+    text-shadow: 0 0 20px rgba(66, 133, 244, 0.7);
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#contact .section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #4285f4, transparent);
+}
+
+/* Conteneur de contact */
+#contact .contact-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(15, 23, 42, 0.85);
+    border-radius: 20px;
+    padding: 50px;
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(66, 133, 244, 0.1),
+        inset 0 0 20px rgba(66, 133, 244, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(66, 133, 244, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet de bordure lumineuse */
+#contact .contact-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, 
+        #4285f4, #34a853, #fbbc05, #ea4335);
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0.3;
+    animation: borderGlow 3s linear infinite;
+}
+
+@keyframes borderGlow {
+    0% {
+        filter: hue-rotate(0deg);
+    }
+    100% {
+        filter: hue-rotate(360deg);
+    }
+}
+
+/* Info de contact */
+#contact .contact-info h3 {
+    color: #fff;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(66, 133, 244, 0.5);
+}
+
+#contact .contact-info > p {
+    color: #cbd5e1;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+/* Items de contact */
+#contact .contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+#contact .contact-item:hover {
+    background: rgba(66, 133, 244, 0.1);
+    transform: translateX(10px);
+    border-color: rgba(66, 133, 244, 0.3);
+    box-shadow: 0 5px 15px rgba(66, 133, 244, 0.2);
+}
+
+#contact .contact-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: 0.5s;
+}
+
+#contact .contact-item:hover::before {
+    left: 100%;
+}
+
+/* Icônes */
+#contact .contact-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    background: linear-gradient(135deg, rgba(66, 133, 244, 0.1), rgba(52, 168, 83, 0.1));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 25px;
+    color: #4285f4;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#contact .contact-item:hover .contact-icon {
+    background: linear-gradient(135deg, rgba(66, 133, 244, 0.2), rgba(52, 168, 83, 0.2));
+    transform: scale(1.1) rotate(5deg);
+    color: #34a853;
+    box-shadow: 0 8px 20px rgba(66, 133, 244, 0.3);
+}
+
+/* Texte des items */
+#contact .contact-item h4 {
+    color: #fff;
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+#contact .contact-item p {
+    color: #94a3b8;
+    margin: 0;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+#contact .contact-item:hover p {
+    color: #cbd5e1;
+}
+
+/* Animation d'apparition */
+#contact .contact-container {
+    animation: fadeInUpContact 1s ease-out;
+}
+
+@keyframes fadeInUpContact {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    #contact .contact-container {
+        padding: 40px 30px;
+        margin: 0 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    #contact {
+        padding: 60px 0;
+    }
+    
+    #contact .section-title h2 {
+        font-size: 2rem;
+    }
+    
+    #contact .contact-container {
+        padding: 30px 20px;
+    }
+    
+    #contact .contact-info h3 {
+        font-size: 1.5rem;
+    }
+    
+    #contact .contact-item {
+        padding: 15px;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    #contact .contact-icon {
+        margin-right: 0;
+        margin-bottom: 15px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+    }
+    
+    #contact .contact-item:hover {
+        transform: translateY(-5px);
+    }
+}
+
+@media (max-width: 480px) {
+    #contact .section-title h2 {
+        font-size: 1.8rem;
+    }
+    
+    #contact .contact-info h3 {
+        font-size: 1.3rem;
+    }
+    
+    #contact .contact-info > p {
+        font-size: 1rem;
+    }
+    
+    #contact .contact-item h4 {
+        font-size: 1.1rem;
+    }
+    
+    #contact .contact-item p {
+        font-size: 1rem;
+    }
+}
+
+/* Effet au scroll */
+#contact .contact-container {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+#contact .contact-container.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 
-/* Centrage de la section contact */
-.contact-container.centered {
+/* ============================================
+   SECTION CONTACT - VERSION CORRIGÉE
+   ============================================ */
+
+#contact {
+    position: relative;
+    padding: 80px 0;
+    min-height: auto;
+    overflow: hidden;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    color: #fff;
+}
+
+/* Fond étoilé */
+#contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.3;
+    animation: twinkle 5s infinite;
+}
+
+/* Conteneur principal */
+#contact .container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 500px;
+}
+
+/* Titre SECTION - CENTRÉ */
+#contact .section-title {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+#contact .section-title h2 {
+    color: #fff;
+    font-size: 2.5rem;
+    text-shadow: 0 0 20px rgba(66, 133, 244, 0.7);
+    display: inline-block;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+#contact .section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #4285f4, transparent);
+}
+
+/* Conteneur de contact - ARRONDI */
+#contact .contact-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(15, 23, 42, 0.85);
+    border-radius: 25px; /* Bords bien arrondis */
+    padding: 50px;
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(66, 133, 244, 0.1),
+        inset 0 0 20px rgba(66, 133, 244, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(66, 133, 244, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Bordure lumineuse avec arrondi correspondant */
+#contact .contact-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, 
+        #4285f4, #34a853, #fbbc05, #ea4335);
+    border-radius: 27px; /* 25px + 2px */
+    z-index: -1;
+    opacity: 0.3;
+    animation: borderGlow 3s linear infinite;
+}
+
+/* Titre "Discutons de votre projet" */
+#contact .contact-info h3 {
+    color: #fff;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-align: left; /* Garde aligné à gauche */
+}
+
+/* Paragraphe intro */
+#contact .contact-info > p {
+    color: #cbd5e1;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    #contact .contact-container {
+        padding: 40px 30px;
+        margin: 0 20px;
+        border-radius: 20px;
+    }
+    
+    #contact .contact-container::before {
+        border-radius: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    #contact {
+        padding: 60px 0;
+    }
+    
+    #contact .container {
+        min-height: 400px;
+    }
+    
+    #contact .section-title h2 {
+        font-size: 2rem;
+    }
+    
+    #contact .contact-container {
+        padding: 30px 20px;
+        border-radius: 15px;
+    }
+    
+    #contact .contact-container::before {
+        border-radius: 17px;
+    }
+    
+    #contact .contact-info h3 {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+    
+    #contact .contact-info > p {
+        text-align: center;
+    }
+}
+
+/* Pour les très petits écrans */
+@media (max-width: 480px) {
+    #contact {
+        padding: 40px 0;
+    }
+    
+    #contact .container {
+        min-height: 350px;
+    }
+    
+    #contact .section-title h2 {
+        font-size: 1.8rem;
+    }
+    
+    #contact .contact-container {
+        padding: 25px 15px;
+        border-radius: 12px;
+    }
+    
+    #contact .contact-container::before {
+        border-radius: 14px;
+    }
+}
+
+
+/* S'assurer que le titre est bien centré */
+#contact .section-title {
     display: flex;
     justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+
+#contact .section-title h2 {
     text-align: center;
+    width: 100%;
+    /* Supprimez toute transformation ou positionnement absolu */
 }
 
-.contact-info.centered {
-    max-width: 600px;
-    text-align: center;
+/* Correction spécifique si le h2 a des marges parasites */
+#contact .section-title h2 {
+    margin-left: auto;
+    margin-right: auto;
+    float: none;
+    display: block;
 }
-
-.contact-item.centered {
-    justify-content: center;
-    margin-bottom: 30px;
-}
-
-.contact-cta {
-    margin-top: 40px;
-}
-
-
-
 

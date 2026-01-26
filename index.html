@@ -8,27 +8,34 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Header / Hero Section -->
-   <header>
+   <header id="home">
     <div class="header-background">
-       <img src="images/dev.jpg" alt="Background" class="header-img">
-    </div>
+        <img src="images/full.webp" alt="Background" class="header-img" id="parallax-bg">
+        <div class="overlay"></div> </div>
+
     <div class="container hero-content">
-     <h1 class="glow-h1">
-                Développeur de solutions web et logiciel 
-                <span class="sparkle"></span>
+        <div class="title-wrapper" id="tilt-title">
+            <h1 class="glow-h1" data-text="DÉVELOPPEUR">
+                Développeur de solutions <br>
+                <span class="highlight-text">Web & Logiciel</span>
             </h1>
+        </div>
 
-
-
-        <p class="tagline">Je transforme vos idées en expériences digitales intuitives adaptées a vos besoins.</p>
-        <div class="hero-buttons">
+        <p class="tagline reveal-text">Je transforme vos idées en expériences digitales intuitives adaptées à vos besoins.</p>
+        
+        <div class="hero-buttons reveal-text">
             <a href="#contact" class="btn"><span>Me contacter</span></a>
-           <a href="#portfolio" class="btn btn-outline"><span>Voir mes projets</span></a>
-
+            <a href="#portfolio" class="btn btn-outline"><span>Voir mes projets</span></a>
         </div>
     </div>
-</header>            
+    
+    <div class="scroll-down">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</header>
+
     <!-- Navigation -->
     <nav>
         <div class="container nav-container">
@@ -53,18 +60,46 @@
             </div>
             <div class="about-content reveal">
                 <div class="about-text">
-                  <h3>Bonjour, je suis DJATO Louis-Michel</h3>
+                  <h3>Bonjour, je suis <span class="highlight-name">Louis-Michel DJATO</span></h3>
 <p>
-Diplômé d’une Licence en Systèmes Informatiques et Logiciels, je suis un développeur passionné par la conception et le développement de solutions numériques innovantes. 
-Mon parcours académique et mes projets m’ont permis d’acquérir une maîtrise des technologies web, tant en <strong>front-end</strong> qu'en <strong>back-end</strong>
+    Diplômé d'une Licence en Systèmes Informatiques et Logiciels, je suis un <strong>développeur full-stack avec une passion particulière pour le front-end</strong>. Mon parcours combine une <strong>formation académique solide</strong> et un <strong>apprentissage autodidacte continu</strong>, me permettant de rester à la pointe des technologies web modernes.
 </p>
 <p>
-Rigoureux, curieux et orienté résultats, je m’efforce de créer des applications performantes, sécurisées et adaptées aux besoins des utilisateurs. 
+    Spécialisé dans la création d'<strong>interfaces utilisateur intuitives et performantes</strong>, je maîtrise les dernières technologies front-end tout en disposant de compétences back-end solides pour développer des applications complètes et cohérentes.
 </p>
 <p>
-Mon sens de l’analyse, ma capacité à apprendre rapidement et ma volonté de collaborer efficacement en équipe me permettent de relever des défis techniques et de contribuer 
-activement à des projets en constante évolution.
+    Mon approche <strong>orientée résultats</strong> et ma <strong>curiosité insatiable</strong> me poussent à constamment optimiser l'expérience utilisateur tout en garantissant la robustesse technique. J'excelle dans la résolution de problèmes complexes et la transformation de concepts créatifs en solutions digitales fonctionnelles.
 </p>
+<p>
+    <strong>Autodidacte passionné</strong>, je consacre un temps significatif à me perfectionner sur les nouvelles technologies, frameworks et meilleures pratiques du développement web. Cette autonomie dans l'apprentissage me permet de m'adapter rapidement aux évolutions du secteur et d'apporter une valeur ajoutée immédiate à vos projets.
+</p>
+<br>
+<div class="expertise-badges">
+    <div class="badge badge-front" tabindex="0">
+        <i class="fas fa-code"></i>
+        <span>Développement front-end expert avec expérience back-end</span>
+    </div>
+    <div class="badge badge-back" tabindex="0">
+        <i class="fas fa-server"></i>
+        <span>Back-end</span>
+    </div>
+    <div class="badge badge-auto" tabindex="0">
+        <i class="fas fa-graduation-cap"></i>
+        <span>Orientation forte sur l'UX/UI et les performances</span>
+    </div>
+    <div class="badge badge-ux" tabindex="0">
+        <i class="fas fa-palette"></i>
+        <span>UI/UX</span>
+    </div>
+    <div class="badge badge-fullstack" tabindex="0">
+        <i class="fas fa-layer-group"></i>
+        <span>Capacité à intégrer rapidement de nouvelles technologies</span>
+    </div>
+    <div class="badge badge-responsive" tabindex="0">
+        <i class="fas fa-mobile-alt"></i>
+        <span>Responsive</span>
+    </div><br>
+</div>
 
                     <a href="#contact" class="btn"><span>Travaillons ensemble</span></a>
                 </div>
@@ -100,7 +135,7 @@ activement à des projets en constante évolution.
                             <div class="cyber-skill-icon">
                                 <i class="fas fa-code"></i>
                             </div>
-                            <h3 class="cyber-title">Développement Front-end</h3>
+                            <h2 class="cyber-title">Développement Front-end</h2>
                             <p class="cyber-subtitle">HTML, CSS, JavaScript basique, Vue.js</p>
                             <div class="cyber-glowing-elements">
                                 <div class="cyber-glow-1"></div>
@@ -358,7 +393,7 @@ activement à des projets en constante évolution.
                             <br>
                             <br>
                         </p>
-                        <button class="btn"><span>Voir le projet</span></button>
+                         <!--<button class="btn"><span>Voir le projet</span></button>-->
                     </div>
                 </div>
                 <div class="project-card reveal">
@@ -368,7 +403,7 @@ activement à des projets en constante évolution.
                     <div class="project-info">
                         <h3>Site Web vitrine</h3>
                         <p>Site web dynamique dédié a la visualisations des recettes culinaires béninoises. <br></p>
-                        <button class="btn"><span>Voir le projet</span></button>
+                       <!-- <button class="btn"><span>Voir le projet</span></button>-->
                     </div>
                 </div>
                 <div class="project-card reveal">
@@ -378,7 +413,7 @@ activement à des projets en constante évolution.
                     <div class="project-info">
                         <h3>Application web</h3>
                         <p>Application de suivis des balles de cotons transformees au Benin avec interface utilisateurs et dashboard Admin.Generation de QR codes</p>
-                        <button class="btn"><span>Voir le projet</span></button>
+                        <!--<button class="btn"><span>Voir le projet</span></button> -->
                     </div>
                 </div>
 
@@ -391,81 +426,68 @@ activement à des projets en constante évolution.
                         <h3>Application web de E-commerce </h3>
                         <p>Plateforme complète avec panier, paiement ,administration et estimation pour echange  pour une structure de technologie mobile.
                         </p>
-                        <button class="btn"><span>Voir le projet</span></button>
+                        <!--<button class="btn"><span>Voir le projet</span></button> -->
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-   <!-- Contact Section -->
-    <section id="contact" style="background-color: #f8f9fa;">
-        <div class="container">
-            <div class="section-title">
-                <h2>Contactez-moi</h2>
-            </div>
-            <div class="contact-container">
-                <div class="contact-info">
-                    <h3>Discutons de votre projet</h3>
-                    <p>Je suis toujours ouvert à discuter de nouvelles opportunités et idées de projets.</p>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div>
-                            <h4>Email</h4>
-                            <p>Louismicheldjato9@gmail.com</p>
-                        </div>
+   <!-- Contact Section avec fond étoilé -->
+<section id="contact">
+    <!-- Fond étoilé -->
+    <div class="stars-background">
+        <div id="stars"></div>
+        <div id="stars2"></div>
+        <div id="stars3"></div>
+    </div>
+    
+    <!-- Contenu du contact -->
+    <div class="container contact-container-wrapper">
+        <div class="section-title">
+            <h2>Contactez-moi</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Discutons de votre projet</h3>
+                <p>Je suis toujours ouvert à discuter de nouvelles opportunités et idées de projets.</p>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
                     </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div>
-                            <h4>Téléphone</h4>
-                            <p>+229 01 67 17 96 15</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div>
-                            <h4>Localisation</h4>
-                            <p>Cotonou,BENIN</p>
-                        </div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>Louismicheldjato9@gmail.com</p>
                     </div>
                 </div>
-                <div class="contact-form reveal">
-    <form id="contactForm">
-        <div class="form-group">
-            <label for="name">Nom</label>
-            <input type="text" id="name" class="form-control" required>
-        </div>
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" class="form-control" required>
-        </div>
-        <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" class="form-control" required></textarea>
-        </div>
-        <button type="submit" class="btn">
-            <span>Envoyer le message</span>
-        </button>
-    </form>
-    <div id="formStatus" style="display: none; margin-top: 15px; padding: 10px; border-radius: 5px;"></div>
-</div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h4>Téléphone</h4>
+                        <p>+229 01 67 17 96 15</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Localisation</h4>
+                        <p>Cotonou, BENIN</p>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
-
+    </div>
+</section>
     <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-about">
-                    <h3>MonPortfolio</h3>
+                    <h3>D.Louis-Michel</h3>
                     <p>Développeur créatif spécialisé dans la création d'expériences web exceptionnelles.</p>
                 </div>  <!--LM DJato-->
                 <div class="footer-links">
@@ -476,16 +498,11 @@ activement à des projets en constante évolution.
                         <li><a href="#portfolio">Projets</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
-                    <ul>
-                        <li><h4>Ressources</h4></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Tutoriels</a></li>
-                        <li><a href="#">Documentation</a></li>
-                    </ul>
+                    
                 </div>
                 <div class="social-links">
   <div class="icon-box">
-    <a href="https://github.com/" target="_blank" class="icon git">
+    <a href="https://github.com/heismich15" target="_blank" class="icon git">
       <i class="fab fa-github"></i>
     </a>
     <span class="iconName">GitHub</span>
@@ -517,7 +534,7 @@ activement à des projets en constante évolution.
 
             </div>
             <div class="copyright">
-                <p>&copy; 2025 MonPortfolio. Tous droits réservés.</p>
+                <p>&copy; 2025 D.Louis-Michel. Tous droits réservés.</p>
             </div>
         </div>
     </footer>
